@@ -98,7 +98,7 @@ connection.query('SELECT * FROM contact_list where name=?',[req.name], (err,rows
 //search by name and mobile number
 app.get("/search", (request, response) => {
 const req=request.query
-const search_val=mysql.raw("'%"+req.query+"%'")
+const search_val="%"+req.query+"%"
 connection.query('SELECT * FROM contact_list where name like ? or mobile like ?',
 	[search_val,search_val], (err,rows) => {
   if(err) throw err;
